@@ -18,7 +18,7 @@
             background-color: #000000;
         }
 
-        video {
+        #bgMedia {
             width: 100vw;
             height: 100dvh;
             object-fit: cover;
@@ -27,31 +27,28 @@
     </style>
 </head>
 <body>
-    <video id="bgVideo" autoplay loop muted playsinline></video>
+    <img id="bgMedia" alt="">
 
     <script>
-        // Substitua os caminhos abaixo pelos seus arquivos de vídeo
-        const VIDEO_16_9 = 'video-16-9.mp4'; // Telas horizontais
-        const VIDEO_9_16  = 'video-9-16.mp4';  // Telas verticais
+        const MEDIA_16_9 = 'video-16-9.webp';
+        const MEDIA_9_16  = 'video-9-16.webp';
 
-        const videoEl = document.getElementById('bgVideo');
+        const mediaEl = document.getElementById('bgMedia');
         let currentSrc = '';
 
-        function updateVideoSource() {
+        function updateMediaSource() {
             const isVertical = window.innerHeight > window.innerWidth;
-            const targetSrc = isVertical ? VIDEO_9_16 : VIDEO_16_9;
+            const targetSrc = isVertical ? MEDIA_9_16 : MEDIA_16_9;
 
             if (targetSrc && targetSrc !== currentSrc) {
                 currentSrc = targetSrc;
-                videoEl.src = targetSrc;
-                videoEl.load();
-                videoEl.play().catch(() => {});
+                mediaEl.src = targetSrc;
             }
         }
 
-        updateVideoSource();
-        window.addEventListener('resize', updateVideoSource);
-        window.addEventListener('orientationchange', updateVideoSource);
+        updateMediaSource();
+        window.addEventListener('resize', updateMediaSource);
+        window.addEventListener('orientationchange', updateMediaSource);
     </script>
 </body>
 </html>
